@@ -5,13 +5,14 @@ Code for the 2.5D ResNet-34 + Transformer two-stage cascade compared with an nnU
 ## What is in this repository
 
 - `hybridvit25d/`: training, inference and evaluation code for the stage-1 (liver and tumor) and stage-2 (tumor inside the liver region of interest) networks, as it ran on Kaggle.
+- `hybridvit25d/metrics.py`: lesion-level scoring. `lesion_detection` counts a ground-truth lesion as detected when the predicted tumor overlaps it by at least one voxel, and counts a predicted component with no overlap with any ground-truth tumor voxel as a false positive, both with 26-connectivity and no minimum component size, as described in Section 3.6 of the manuscript.
 - `scripts/paired_stats.py`: paired bootstrap confidence interval and Wilcoxon test for two per-case result tables with matching case ids.
 
 ## What is not included
 
 - No datasets. LiTS and MSD Task 08 are public and must be obtained from their own sources, under their own terms. No CT images, labels or model weights are included.
-- No case-level results, case-split files or per-case metric tables. These are available from the corresponding author on request.
-- The nnU-Net custom trainer and the lesion-level evaluation script are not included here.
+- No per-case result tables or case-split files in this repository. Those travel with the manuscript as supplementary material S1 to S8 (split, per-case results for every model, ablation and run records, data-quality note), and the manuscript's Data availability statement lists them.
+- The nnU-Net custom trainer is not included here.
 - No pinned requirements. The code uses PyTorch, torchvision, NumPy, SciPy, pandas and nibabel; versions were not recorded.
 
 ## Status
